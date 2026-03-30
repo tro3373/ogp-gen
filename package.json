@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "OGP画像ジェネレーター - ブログ記事タイトルからOGP画像を生成するCLIツール",
   "type": "module",
+  "bin": {
+    "ogp-gen": "./generate-ogp.mjs"
+  },
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
