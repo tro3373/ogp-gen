@@ -19,22 +19,25 @@ generate: ## Generate OGP image (usage: make generate title="タイトル" out=o
 	node generate-ogp.mjs "$(title)" $(if $(out),$(out),out/ogp.png) \
 		$(if $(subtitle),--subtitle "$(subtitle)",) \
 		$(if $(tags),--tags "$(tags)",) \
-		$(if $(blog),--blog-name "$(blog)",)
+		$(if $(blog),--blog-name "$(blog)",) \
+		$(if $(title_size),--title-size $(title_size),)
 
 generate-light: ## Generate OGP image in lightweight mode
 	node generate-ogp.mjs "$(title)" $(if $(out),$(out),out/ogp-light.png) \
 		--lightweight \
 		$(if $(subtitle),--subtitle "$(subtitle)",) \
 		$(if $(tags),--tags "$(tags)",) \
-		$(if $(blog),--blog-name "$(blog)",)
+		$(if $(blog),--blog-name "$(blog)",) \
+		$(if $(title_size),--title-size $(title_size),)
 
 title := Example Title
 subtitle := Example Subtitle
 tags := tag1,tag2,tag3
 blog := Example Blog
+title_size := 48
 gen-example: clean ## Generate example OGP image
-	@make generate title="$(title)" subtitle="$(subtitle)" tags="$(tags)" blog="$(blog)"
-	@make generate-light title="$(title)" subtitle="$(subtitle)" tags="$(tags)" blog="$(blog)"
+	@make generate title="$(title)" subtitle="$(subtitle)" tags="$(tags)" blog="$(blog)" title_size="$(title_size)"
+	@make generate-light title="$(title)" subtitle="$(subtitle)" tags="$(tags)" blog="$(blog)" title_size="$(title_size)"
 
 clean: ## Remove generated images
 	@rm -v out/*.png 2>/dev/null || true

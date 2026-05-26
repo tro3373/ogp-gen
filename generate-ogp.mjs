@@ -21,6 +21,7 @@ async function main() {
     subtitle: opts.subtitle,
     tags: opts.tags,
     blogName: opts.blogName,
+    titleSize: opts.titleSize,
     fonts,
   });
 
